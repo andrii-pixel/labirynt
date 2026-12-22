@@ -6,12 +6,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const body = document.body;
 
-    const btn = document.getElementById("startBtn");
-    const btntwo = document.getElementById("playFriendBtn");
+    const btn = document.getElementById("startButton");
+    const btntwo = document.getElementById("playFriendbtn");
     const wallbutton = document.getElementById("wallbutton");
     const deleteButton = document.getElementById("deleteButton");
     const switchModeButton = document.getElementById("switchModeButton");
-
     const wallTopInput = document.getElementById("wallTop");
     const wallLeftInput = document.getElementById("wallLeft");
     const wallHeightInput = document.getElementById("wallHeight");
@@ -24,7 +23,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const settingsButton = document.getElementById("settingsButton");
 
     const labirynth = document.getElementById("labyrinth");
-
+    const cucumber = document.getElementById("cucumber");
+    const mainmenu = document.getElementById("mainMenu");
+    const mainmenuarea = document.getElementById("mainMenuArea");
 
     // =========================================================
     // GAME VARIABLES
@@ -457,8 +458,8 @@ console.log(stumbleguy.x, stumbleguy.y);
 
 
         // Wall appearance
-        labyrinthWall.style.backgroundColor =
-            "green";
+        labyrinthWall.style.backgroundImage =
+            "url('./Gemini_Generated_Image_x2fcwox2fcwox2fc.jpg')";
 
 
         // Wall position
@@ -742,6 +743,8 @@ console.log(stumbleguy.x, stumbleguy.y);
         createGuy();
         settingsButton.style.display = "inline";
         btn.style.display = "none";
+        cucumber.style.display = "none";
+        mainmenuarea.style.display = "inline";
         // btntwo.style.display = "none";
 
     });

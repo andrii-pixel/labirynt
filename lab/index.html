@@ -14,12 +14,11 @@
 <body>
 
 <div id="mainMenuArea">
+          <img id="cucumber" src="./5773031182722339157_121.jpg" alt="Object">
         <div id="mainMenu">
-
-         <button id="startBtn" class="slide-in-elliptic-top-fwd"> press to start</button>
-             <button id="playFriendBtn" class="slide-in-elliptic-top-fwd">play with a friend</button>
+              
+         <button id="startButton" class="slide-in-elliptic-top-fwd"> press to start</button>
              <div id="signupArea">
-                 <button id="signup" class="slide-in-elliptic-top-fwd" type="button">sign up</button>
                  <p id="signupStatus" role="status" aria-live="polite"></p>
          </div>
         </div>
@@ -55,26 +54,26 @@
     });
     const auth = getAuth(firebaseApp);
     const provider = new GoogleAuthProvider();
-    const signupButton = document.getElementById("signup");
+    const senyorButton = document.getElementById("si-yes");
     const signupStatus = document.getElementById("signupStatus");
 
-    signupButton.addEventListener("click", async () => {
-        signupButton.disabled = true;
-        signupButton.textContent = "CONNECTING...";
+     senyorButton.addEventListener("click", async () => {
+        senyorButton.disabled = true;
+        senyorButton.textContent = "CONNECTING...";
         signupStatus.textContent = "Opening Google sign-up...";
 
         try {
             const result = await signInWithPopup(auth, provider);
             const name = result.user.displayName || result.user.email?.split("@")[0] || "Player";
-            signupButton.textContent = "SIGNED UP";
+            senyorButton.textContent = "SIGNED UP";
             signupStatus.textContent = "";
             window.dispatchEvent(new CustomEvent("playernicknamechange", {
                 detail: name
             }));
         } catch (error) {
             console.error("Google sign-up failed:", error);
-            signupButton.disabled = false;
-            signupButton.textContent = "SIGN UP";
+            senyorButton.disabled = false;
+            senyorButton.textContent = "SIGN UP";
             signupStatus.textContent = error.code === "auth/popup-closed-by-user"
                 ? "Google sign-up was cancelled."
                 : `Sign-up failed: ${error.message}`;
@@ -120,8 +119,9 @@
 
             <button id="switchModeButton">Switch mode</button>
             <button id="lightSwitch">Toggle Light</button>
-        
+            <button id="playFriendbtn">play with friend</button>
             <div id="wallSettings">
+            <button id="si-yes">sign up</button>
             <input type="text" id="wallTop" class="ronaldoPushka" placeholder="Enter wall top position">
             <input type="text" id="wallLeft" class="ronaldoPushka" placeholder="Enter wall left position">
             <input type="text" id="wallHeight" class="ronaldoPushka" placeholder="Enter wall height">
@@ -138,11 +138,8 @@
 
             </div> 
             <!-- end of settings -->
-
-
-            
             <img id="start_background" src="./Gemini_Generated_Image_ab2fxfab2fxfab2f.jpg" alt="Object">
-            <!-- <img id="cobblestone_bricks" src="./Screenshot 2026-07-01 193945.png" alt="Object"> -->
+            <!-- <img id="cobblestone_br>icks" src="./Screenshot 2026-07-01 193945.png" alt="Object"> -->
             
             
            <!-- <img id="object" src="./pixil-gif-drawing (9).gif" alt="Object"> -->
